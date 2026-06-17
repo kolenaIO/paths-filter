@@ -108,10 +108,10 @@ async function getChangedFiles(token: string, base: string, ref: string, initial
         throw new Error(`'token' input parameter is required if action is triggered by 'pull_request_target' event`)
       }
       core.info('GitHub token is not available - changes will be detected using git diff')
-      const baseSha = github.context.payload.pull_request?.base.sha
+      const baseBranch = github.context.payload.pull_request?.base.ref
       const defaultBranch = github.context.payload.repository?.default_branch
       const currentRef = await git.getCurrentRef()
-      return await git.getChangesSinceMergeBase(base || baseSha || defaultBranch, currentRef, initialFetchDepth)
+      return await git.getChangesSinceMergeBase(baseBranch || defaultBranch, currentRef, initialFetchDepth)
     }
     // To keep backward compatibility, manual inputs take precedence over
     // commits in GitHub merge queue event.
